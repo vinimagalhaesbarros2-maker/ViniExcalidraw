@@ -58,13 +58,25 @@ function App() {
     },
   ]);
   return (
-    <div style={{ height: "500px" }}>
+    <div style={{ height: "100vh", width: "100%" }}>
       <Excalidraw
         initialData={{
           elements,
           appState: { zenModeEnabled: true, viewBackgroundColor: "#a5d8ff" },
           scrollToContent: true,
         }}
+        UIOptions={{
+        canvasActions: {
+          loadScene: true,
+          saveScene: true,
+          saveAsImage: true,
+          changeViewBackgroundColor: true,
+          clearCanvas: true,
+          export: true,
+          toggleTheme: true,
+        },
+      }}
+      viewModeEnabled={false} // falso = modo edição ligado
       />
     </div>
   );
